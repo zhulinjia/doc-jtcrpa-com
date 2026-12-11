@@ -25,7 +25,7 @@ import { DOWNLOADS } from '../.vitepress/downloads'
 - <a :href="DOWNLOADS.edge" target="_blank" rel="noopener noreferrer">Edge：打开扩展商店 ↗</a>
 
 <details>
-<summary>商店打不开，使用离线安装包</summary>
+<summary>Chrome / Edge 商店打不开，使用离线安装包</summary>
 
 <a :href="DOWNLOADS.pan" target="_blank" rel="noopener noreferrer">下载离线安装包 ↗</a>，提取码：{{ DOWNLOADS.panCode }}。
 
@@ -38,9 +38,16 @@ import { DOWNLOADS } from '../.vitepress/downloads'
 
 </details>
 
+**Firefox 用户**需要 Firefox 154 或更高版本，以及适用于 Firefox 的九头虫扩展。需要确认 Firefox 版的获取方式时，请[联系九头虫](https://jtcrpa.com/contact)。
+
 ## 2. 找到九头虫图标 {#二、固定图标并激活页面}
 
-点击浏览器地址栏右侧的拼图图标，找到「**九头虫 Agent**」，用旁边的图钉固定到工具栏。以后点击这个图标，就能打开扩展侧边栏。
+点击地址栏右侧的拼图图标，找到「**九头虫 Agent**」。
+
+- **Chrome / Edge**：用扩展名称旁的工具栏显示按钮固定图标。
+- **Firefox**：打开扩展名称旁的菜单（齿轮或三个点），选择「**固定到工具栏**」。
+
+以后点击工具栏上的九头虫图标，就能打开扩展侧边栏。
 
 **刚装好后，刷新之前已经打开的目标网页。** 可以直接打开下面的练习书店，不要停留在浏览器设置页开始采集。
 

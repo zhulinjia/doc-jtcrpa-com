@@ -25,13 +25,15 @@ Import each file on its corresponding page. Keep the downloaded workflow or task
 4. Install the extension in the new browser and import on the matching pages. Check schedule switches before any automatic run.
 5. Sign in to target websites again and configure AI, Feishu, and local files as needed. Test a small run before enabling schedules.
 
-Browser sign-in sessions, AI keys, Feishu app settings, and local disk files are not automatically transferred as separate configuration. Check any [referenced workflows](/en/tutorial/workflow-invocation) too.
+Browser sign-in sessions, AI keys, Feishu app settings, and local disk files are not automatically transferred as separate configuration. If you use webhooks, configure the rules in the new browser and test the endpoint. [Webhook delivery](/en/data/webhook)
 
-## Duplicate cards after import
+Check any [referenced workflows](/en/tutorial/workflow-invocation) too.
 
-Import adds new workflows. It does not overwrite or deduplicate an existing workflow with the same name. Importing twice can create two similar cards.
+## Reimporting a file or resolving a conflict {#duplicate-cards-after-import}
 
-When updating a shared workflow, keep the earlier version while you import and test the new one. Check references from other workflows and scheduled tasks before deciding to delete the old version.
+Importing the same current-format workflow package again reuses workflows whose contents match. Separately created workflows can share a name. Older files may lack identifying information and can produce another card when imported again.
+
+If **Overwrite existing workflows?** appears, the file and the local copy contain different versions of the same workflow. Review every listed workflow, including referenced ones. **Overwrite** updates those workflows for future runs, including runs started by existing tasks. **Do not import** cancels the entire import and keeps your local versions.
 
 ## Check before sharing
 

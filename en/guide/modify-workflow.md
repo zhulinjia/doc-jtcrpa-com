@@ -13,6 +13,10 @@ next:
 
 Open the <a href="/en/practice/index.html" target="_blank" rel="noopener noreferrer">practice bookshop home page ↗</a>. To add authors to your price table, select the saved workflow and tell AI “Add the author.”
 
+## Inspect the workflow before editing {#workflow-diagram}
+
+In **Workbench**, open **More actions → View workflow diagram** on the workflow card. The new tab shows the saved steps, including branches and loops. Scroll to zoom, drag to move around, and choose **Fit to canvas** for an overview. Open **Workflow details** to check any run parameters or referenced workflows. To change a step, go back to the card and click **Edit**.
+
 ## Open the workflow for editing
 
 1. Open the webpage the workflow uses and wait for it to load. Sign in to that website if required.

@@ -25,7 +25,7 @@ Open the store for the browser you use and follow its installation instructions:
 - <a :href="DOWNLOADS.edge" target="_blank" rel="noopener noreferrer">Microsoft Edge Add-ons ↗</a>
 
 <details>
-<summary>If the store is unavailable, use the offline archive</summary>
+<summary>Chrome or Edge store unavailable? Use the offline archive</summary>
 
 <a :href="DOWNLOADS.pan" target="_blank" rel="noopener noreferrer">Download the offline archive ↗</a>. Access code: {{ DOWNLOADS.panCode }}.
 
@@ -38,9 +38,16 @@ Keep that folder. Offline installations need manual updates using a newer archiv
 
 </details>
 
+**Firefox users** need Firefox 154 or later and the Firefox edition of the extension. [Contact Jiutouchong about obtaining the Firefox edition](https://jtcrpa.com/contact).
+
 ## 2. Find the extension icon {#二、固定图标并激活页面}
 
-Click the puzzle icon beside the address bar, find **Jiutouchong Agent**, and pin it to the toolbar. Clicking its icon opens the extension sidebar.
+Click the puzzle icon beside the address bar and find **Jiutouchong Agent**.
+
+- **Chrome / Edge** — Use the control next to the extension name to show its icon on the toolbar.
+- **Firefox** — Open the menu next to the extension name (a gear or three dots) and choose **Pin to Toolbar**.
+
+Click the Jiutouchong icon on the toolbar to open the extension sidebar.
 
 **After installation, refresh any target pages that were already open.** You can open the practice bookshop below. Start on a normal webpage, rather than the browser settings page.
 

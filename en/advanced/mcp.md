@@ -1,12 +1,12 @@
 ---
 layout: doc
 title: Connect an AI app with MCP
-description: Connect Codex or Tencent WorkBuddy to Jiutouchong Agent, verify the browser connection, and run your first collection.
+description: Connect a local AI app to Jiutouchong Agent, verify the browser connection, and run your first collection.
 ---
 
 # Connect an AI app with MCP
 
-Jiutouchong MCP lets Codex and Tencent WorkBuddy view local browser tabs, build and run collection workflows, and read saved results. Add the shared MCP configuration once per AI app to use connected Chrome, Edge, and Firefox profiles by name.
+Jiutouchong MCP lets a connected AI app view local browser tabs, build and run collection workflows, and read saved results. Add the shared MCP configuration once per AI app to use connected Chrome, Edge, and Firefox profiles by name.
 
 ## Before you start
 
@@ -26,12 +26,21 @@ Return to **MCP connection** and check for **Browser connected to the local prog
 
 ## 2. Add the connection to your AI app and verify it {#_2-add-the-connection-to-codex-and-verify-it}
 
-In **MCP connection**, click **Copy shared MCP configuration**. Add the `jtcrpa` service once per app. Keep the generated launch command and all arguments. Follow the instructions for [Codex](#codex) or [WorkBuddy](#workbuddy).
+In **MCP connection**, click **Copy shared MCP configuration**. Add the `jtcrpa` service once per app. Keep the generated launch command and all arguments. Choose your app: [Codex](#codex), [Claude](#claude), [DeepSeek Harness](#deepseek), or [WorkBuddy](#workbuddy).
 
 ### Add to Codex {#codex}
 
 - **Add it manually.** In the ChatGPT desktop app, open **Settings → MCP servers → Add server**. Choose **STDIO** and fill in the name, command, and arguments from the copied configuration. Save and restart when prompted. [Codex MCP configuration](https://developers.openai.com/codex/mcp)
 - **Ask local Codex to add it.** Paste the configuration into Codex and say, “Add this shared Jiutouchong MCP configuration to the current Codex settings and keep my other servers.” Once the settings are saved, reopen the app to load them.
+
+### Add to Claude {#claude}
+
+- **Claude Desktop.** Open Settings → Developer → Edit Config in the desktop app. Add the copied `jtcrpa` entry under `mcpServers` alongside existing services. Save, fully quit and reopen Claude, then verify the connection in a new conversation. [Local MCP setup in Claude Desktop](https://modelcontextprotocol.io/docs/develop/connect-local-servers)
+- **Claude Code in a terminal.** Paste the extension's configuration into Claude Code and ask it to add Jiutouchong MCP for your user account while keeping existing servers. Check the registered command and arguments with `claude mcp get jtcrpa`, then verify the connection in a conversation that has loaded the configuration. [Claude Code MCP setup](https://code.claude.com/docs/en/mcp)
+
+### Add to DeepSeek Harness {#deepseek}
+
+Add a local MCP client entry in your Harness configuration. Select `stdio` and name the server `jtcrpa`. Copy the launch command and each argument from the extension into their matching fields, preserving the full local paths. Restart Harness, then follow **Verify the connection** to check the target browser's tabs. [DeepSeek Harness MCP client configuration example](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/mcp/mcp-client/README.md)
 
 ### Add to Tencent WorkBuddy {#workbuddy}
 
@@ -57,32 +66,30 @@ Next, check that this connection can open a page. Send the following message in 
 
 Continue once you see the practice bookshop in your browser. If the app reports that the connection does not provide the page tool, see [Troubleshooting](#troubleshooting).
 
-## 3. Collect the books on the first page
+## 3. Create a bookshop workflow {#_3-collect-the-books-on-the-first-page}
 
-### Open the page and save a workflow
+### Describe the workflow you want {#open-the-page-and-save-a-workflow}
 
-In the same AI conversation, send this message. The exercise uses one page so you can check the results easily.
+Leave the bookshop homepage open. In the external AI client where you verified the connection (such as Codex or Claude), send this message in the same chat.
 
-> Use Jiutouchong MCP to collect the books on the bookshop homepage we just opened. Collect one row per book. Name the columns title and price, and keep the currency symbol. Show me a few sample rows, then save a workflow named “MCP bookshop practice” that writes to the bookshop_demo dataset when run. Tell me the workflow ID and wait for my confirmation before running it.
-
-Once the assistant reports that the workflow was saved, look for **MCP bookshop practice** under **Workbench** in the extension. The bookshop tab stays open for the run.
+> Use Jiutouchong MCP to make me a workflow that collects book titles and prices from the bookshop homepage.
 
 ### Confirm the run and check the results
 
-If the sample matches what you want, send the following as a separate message.
+When the AI saves the workflow and asks whether to run it, reply in the same chat.
 
-> Yes, run “MCP bookshop practice” on the bookshop homepage now. Wait for it to finish, tell me how many rows it saved this time, and read the title and price columns from bookshop_demo. Show them in a table.
+> Yes, run it and show me the results.
 
-On the first run with an empty dataset, expect four rows. To check in the extension, open **Storage**, locate `bookshop_demo`, and click **Preview**.
+Compare the results in the chat with these four books from the bookshop homepage.
 
-| title | price |
+| Book title | Price |
 | --- | --- |
 | Between Mountains and Seas | ¥32.00 |
 | City Strolls | ¥45.00 |
 | Room to Breathe | ¥39.00 |
 | Moonlight on the Page | ¥28.50 |
 
-Next time, click **Next** in the bookshop and ask the AI to run the saved workflow on page 2. To view earlier results, ask it to read `bookshop_demo`. [Storage and preview](/en/data/storage-preview)
+Next time, click **Next** in the bookshop and ask the AI to run the saved workflow on page 2. To see the last saved results, ask it to list the books from your previous collection. [Storage and preview](/en/data/storage-preview)
 
 ## Run with parameters or preview data from an API
 
@@ -110,6 +117,10 @@ To restore access, open **MCP connection** in the target browser, click **Set up
 
 | What you see | What to do |
 | --- | --- |
+| A native messaging permission is required | Click **Allow native messaging**, approve the browser prompt, and check the connection status. |
+| The browser sent a handshake request but received no confirmation | Keep the browser open while the extension retries. If it keeps timing out, check the installed bridge and record the exact message. |
+| The bridge times out starting its local channel or waiting for the browser handshake | Record which message appeared and check the installation and setup steps in **MCP connection** for the target browser. If the problem persists, include the message and both versions when contacting support. |
+| Another browser profile uses the same instance ID | In the profile that needs a separate connection, click **Generate a new instance ID** and follow the setup steps for that profile. |
 | The Settings menu has no MCP connection entry | Check that you have Jiutouchong Agent and that your extension build supports MCP. If you need a compatible build, [contact Jiutouchong](https://jtcrpa.com/en/contact). |
 | The extension is waiting for the setup command | Keep that browser open and run the complete command just copied from its MCP page in your local terminal. If the terminal cannot find npm, install Node.js, reopen the terminal, and copy the installation command from the extension again. |
 | The extension says native messaging is still unavailable | Wait for active runs to finish, then save and close any workflow editors. If you still see a prompt to reload manually, open your browser's extensions page, reload Jiutouchong Agent, and check the connection status again. |

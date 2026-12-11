@@ -14,6 +14,8 @@ Each node is a step in a workflow. Clicking **Next**, waiting for the book list,
 2. Once AI saves the workflow, restore the page to the starting state and click **Manual start**. If a run parameters dialog appears, enter the values for this run.
 3. Check the page, data, or notification. To inspect a step, open **Logs** on the workflow card and select the current run. Find the step and expand any available details to see its arguments and result. [Run logs](/en/automation/run-logs)
 
+To see which step comes next or where a branch leads, open **More actions → View workflow diagram** on the workflow card. [Inspect steps and branches](/en/guide/modify-workflow#workflow-diagram)
+
 ## Find a node by task
 
 | Task | Nodes |

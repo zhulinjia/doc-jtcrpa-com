@@ -6,18 +6,34 @@ description: Send newly saved rows from a dataset to an endpoint and check deliv
 
 # Webhook delivery
 
-Enable a webhook for a dataset to send the rows the extension writes in each collection batch to your endpoint. This can include new rows and rows replaced by newer results. The rule applies to collection after you enable it.
+To send new orders to your system as they arrive, create a webhook for the orders dataset. Each time the workflow saves a batch, the extension sends the rows written by that batch, including rows it updated. Enabling a rule does not send earlier collections.
 
 ## Create and test a webhook
 
-1. Click the Jiutouchong icon to open the sidebar, then choose **Settings → Webhook delivery**.
-2. Click **New webhook**, enter a **Webhook name**, and choose a **Dataset**. You can select a saved collection dataset or a workflow's collection destination before its first write.
-3. For **Endpoint URL**, enter the full HTTP or HTTPS address provided by the receiver. If the address redirects, use the final URL.
-4. Under **Fields to send**, keep **All data fields** selected or uncheck it and choose the columns to send. If the list is empty before the first run, enter a **Field name** and click **Add field**. Match the name of the column the workflow writes.
-5. If the receiver checks signatures, fill in **Signing secret (optional)**. Use the same secret on the receiving end.
-6. Click **Send test** and verify that the receiver gets the sample. Check **Enable webhook** and click **Save**, then run a workflow that writes to that dataset.
+1. Open the Jiutouchong sidebar, go to **Settings → Webhook delivery**, and click **New webhook**.
+2. Enter a **Webhook name** and choose the **Dataset** your workflow writes to. You can choose a dataset named in the workflow before its first collection.
+3. Paste the receiver's full HTTP or HTTPS address into **Endpoint URL**. If it redirects, enter the final address.
+4. Under **Fields to send**, the default is **All data fields**. To send only the order number and amount, for example, select **Choose fields to send** and check those two dataset columns. Select at least one column in this mode.
+5. If the receiver verifies signatures, click **Set signing secret**. Enter the agreed secret, preserving any line breaks. Click **Send test**, check the reply in the form, and ask the receiver to confirm the sample arrived.
+6. **Enable webhook** is on by default. Click **Save**, then run a workflow that writes to this dataset to check the first real delivery.
 
-Send test uses sample data. To verify a real collection batch, open **Delivery history** on the rule card and compare the row count, status, and fields received by the endpoint.
+**Only want certain columns, but the list is empty?** Before the first collection, keep **All data fields** selected, turn off **Enable webhook**, and save. Run the collection once to populate the dataset columns. On the rule card, click **Edit**, select the columns, turn the rule on, and save. The next batch written to the dataset will use your selection.
+
+## Manage webhooks and troubleshoot deliveries
+
+Open **Delivery history** on the rule card. It shows the 30 most recently updated deliveries. Filter by status or search by delivery ID. Test results appear in the form where you clicked **Send test**.
+
+| What you see | What to do |
+| --- | --- |
+| Waiting for data | Check that your workflow writes to the dataset selected in this rule, then run it once. |
+| Waiting to retry | The extension has scheduled another attempt. After the receiver recovers, look up the batch by delivery ID. |
+| Delivery failed | In **Delivery history**, find the failed delivery and read the error or HTTP status code shown in its row. After fixing the receiver, click **Retry** if the entry offers it. If you changed the endpoint, secret, dataset, or fields, collect a fresh batch to test the new settings. |
+
+**Pause sending.** Turn off **Enable webhook** on the rule card. When you turn it back on, batches already queued before the pause can resume.
+
+**Clear delivery history.** Open **Delivery history → Clear delivery history**, check the total, and click **Confirm clear**. This clears every delivered or failed entry for this rule, including entries outside the current filter or the latest 30. Pending retries continue. Once you clear a failed entry, you can no longer retry that batch from history.
+
+**Delete a rule.** Click **Delete** next to **Edit** on the rule card and confirm. This removes the configuration and its delivery records. Collected data stays available in **Storage**.
 
 ## Signatures and repeat deliveries
 
@@ -44,13 +60,3 @@ export function verifyWebhookSignature(rawBody, signature, secret) {
 ```
 
 In a native Node.js HTTP server, read the signature from `req.headers['x-webhook-signature']`. Return `401` if verification returns `false`. Parse and process the body after it returns `true`. Use **Send test** to confirm the receiver has the original bytes. Formatting or reserializing the JSON changes the bytes used for verification. [Node.js crypto module](https://nodejs.org/api/crypto.html#cryptotimingsafeequala-b)
-
-## Manage webhooks and troubleshoot deliveries
-
-| What you see or want to do | Action |
-| --- | --- |
-| **Waiting for data** | Check that the workflow writes to the selected dataset, then run it again. |
-| **Waiting to retry** | The extension retries temporary network or endpoint failures. Check **Delivery history** after the receiver recovers. |
-| A delivery failed | Check **Delivery history** for the error or HTTP status. After fixing the endpoint, use **Retry** if the entry offers it. After changing the endpoint URL, secret, dataset, or selected fields, collect a new batch to verify the updated rule. |
-| Pause sending | Click **Pause** on the rule card. Click **Enable** to resume pending deliveries from before the pause. |
-| Remove the webhook | Click **Delete** and confirm. This removes the rule and its delivery history. The collected rows are still available in Storage. |

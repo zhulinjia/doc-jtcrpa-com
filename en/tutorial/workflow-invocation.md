@@ -25,6 +25,6 @@ If a workflow needs [run parameters](/en/automation/start-stop#run-parameters), 
 
 Changing a referenced workflow can change the combined task, so test it again. Before deleting a workflow, check whether other workflows or scheduled tasks use it.
 
-On another computer, check, reconnect, and test both the combined workflow and its dependencies. Importing one file does not bring all other workflows, data, or settings with it. See [Back up and move workflows](/en/advanced/import-export).
+On the combined workflow card, use **More actions → Download workflow (JSON)**. The current format includes its referenced workflows. Import that one package in the new browser to keep the calls connected. Restore the files, datasets, and service settings it needs separately, then run a small test. If the extension reports a missing workflow or an older reference, ask the author to repair the call and export a fresh package. [Back up and move workflows](/en/advanced/import-export)
 
 To schedule an existing workflow directly, choose it in **New task → Workflow**. See [Scheduled tasks](/en/automation/scheduled-task).
